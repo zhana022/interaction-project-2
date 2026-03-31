@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Audiowide&family=DM+Serif+Text:ital@0;1&family=Fredericka+the+Great&family=GFS+Didot&family=Kalnia:wdth,wght@100..125,100..700&family=Kings&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Macondo&family=Moon+Dance&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Playwrite+DE+SAS:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik+Beastly&family=Rubik+Bubbles&family=Rubik+Moonrocks&family=Savate:ital,wght@0,200..900;1,200..900&family=Sedan+SC&family=Syne:wght@400..800&family=Tourney:ital,wght@0,100..900;1,100..900&family=Turret+Road:wght@200;300;400;500;700;800&family=Workbench:BLED,SCAN@8,87&display=swap" rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+
+    <form action="" id="meow-form">
+
+    <button id="reset">reset</button> <!--重制-->
+
+    <span id="meow">MEOW</span><!-- (1. MEOW word -->
+
+    <button id="bgrandom">randomize background color</button> <!-- 1. 控制背景颜色button-->
+
+    <button id="textcolor">randomize color</button> <!--2. 控制字体颜色-->
+
+    <button id="textshadow">randomize shadow</button>
+    <!--3. 控制字体阴影button-->
+
+    <button id="meowBtn1">meow</button>
+    <div id="meowArea"></div>
+    <!--4.控制随机颜色位置meow button-->
+
+    <button id="meowBtn2">try me</button>
+    <div id="meowArea2"></div>
+    <!--5.控制随机角度meow button-->
+
+    <button id="picture">pics</button>
+    <img id="cat" style="position: absolute; left:30%; top:50%;"/>
+    <!--6.随机黑猫图片-->
+
+    <button id="say">it says</button>
+    <!--7.黑猫introduction-->
+
+    <button id="pix">more</button>
+    <pre id="catpx" style="display: none;">
+        ⠀⠀⠀⠀⠀⠀⠀⠙⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⢺⣿⣿⡆⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡇⠀⠀⠀⠀⠀⠀⣾⢡⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢢⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣷⡦⠀⠀⠀⠀⢰⣿⣿⣷⠀⠀⠀⠀⠀⠀⠀⠀⠃⣠⣾⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣿⣆⠀⠀⠀⣾⣿⣿⣿⣷⠄⠀⠰⠤⣀⠀⠀⣴⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠃⢺⣿⣿⣿⣿⡄⠀⠀⣿⣿⢿⣿⣿⣦⣦⣦⣶⣼⣭⣼⣿⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣷⡆⠂⣿⣿⣞⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢙⣿⣿⣿⣿⣷⠸⣿⣿⣿⣿⣿⣿⠟⠻⣿⣿⣿⣿⡿⣿⣿⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⢿⣿⣿⣿⣿⡄⣿⣿⣿⣿⣿⣿⡀⢀⣿⣿⣿⣿⠀⢸⣿⣿⠅⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⣿⣿⣇⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠁⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⢐⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⡀⣠⣾⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡔⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⢁⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠠⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⣀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⣻⣿⣿⣿⣿⣿⡟⠋⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠙⢿⣿⣿⣿⣿⣿⣿⣄⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⣿⣿⣿⣿⣿⡿⠋⠀⠀⠀⢿⣿⣿⣿⣿⣿⣿⠿⢿⡿⠛⠋⠁⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣅⠀⠀⠀⠀⠀
+⠀⠀⠀⣿⣿⣿⣿⡟⠃⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢻⣿⣿⣿⣿⣿⣤⡀⠀⠀⠀
+⠀⠜⢠⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⢿⣿⣿⣿⣿⣿⣗⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣿⣿⣿⣦⠄⣠⠀
+⠠⢸⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿
+⠀⠛⣿⣿⣿⡿⠏⠀⠀⠀⠀⠀⠀⢳⣾⣿⣿⣿⣿⣿⣿⡶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿
+⠀⢨⠀⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⡿⡿⠿⠛⠙⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⠏⠉⠻⠿⠟⠁
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+    </pre>
+    <!--8.像素猫复制-->
+
+    <button id="sound">sound</button>
+    <audio id="meowAudio" style="display:none">
+        <source src="meow.mp3" type="audio/mpeg">
+    </audio>
+    <!--9.黑猫叫声-->
+
+    <input type="range" id="sizeslide" min="50" max="400" value="200">
+    <!--10.变meow大小-->
+
+    <input type="range" id="shadowslide" min="0" max="30" value="0">
+    <!--11.变shadow大小-->
+
+    <input type="range" id="opacity" min="0" max="1" step="0.01" value="1">
+    <!--12.变meow opacity-->
+
+    <div>
+
+    <label>
+        <!--R:--> <input type="range" id="rRange" min="0" max="255" value="200">
+    </label>
+
+    <label>
+        <!--G:--> <input type="range" id="gRange" min="0" max="255" value="200">
+    </label>
+
+    <label>
+        <!--B:--> <input type="range" id="bRange" min="0" max="255" value="200">
+    </label>
+
+    </div>
+    <!--131415.控制meow背景颜色slide-->
+
+    <input type="range" id="outLine" min="0" max="10" value="0">
+    <!--16.控制外发光range-->
+
+    <div id="fontchoice">
+        <!--17.字体选择1rubik moonrocks-->
+    <label>
+    <input type="radio" name="font"id="font1" value="Rubik Moonrocks, sans-serif">
+    </label>
+
+    <!--18.字体选择2rubik beastly, checked-->
+    <label>
+        <input type="radio" name="font" id="font2" value="Rubik Beastly, sans-serif" checked>
+    </label>
+
+    <!--19.字体选择3rubik bubbles-->
+    <label>
+        <input type="radio" name="font" id="font3" value="Rubik Bubbles, system-ui">
+    </label>
+    </div>
+
+
+
+    <div id="animat">
+        <!--20.动画选择跳跃-->
+        <label>
+            <input type="radio" name="animation" id="anim1" value="bounce">
+        </label>
+
+        <!--21.动画选择摇晃-->
+        <label>
+            <input type="radio" name="animation" id="anim2" value="shake">
+        </label>
+
+        <!--22.动画选择转圈-->
+        <label>
+            <input type="radio" name="animation" id="anim3" value="spin">
+        </label>
+
+        <!--23.动画选择无-->
+        <label>
+            <input type="radio" name="animation" id="anim4" value="none" checked>
+        </label>
+
+    </div>
+
+    <!--24.选择数字复制-->
+
+    <form id="numform" action="/submit" method="post">
+        <label>
+            <select name="copy" id="copynum">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </label>
+    </form>
+
+    </form>
+
+
+    
+</body>
+</html>
+
+
+<script>
+
+    //all js
+    const bodyTag = document.querySelector("body");
+    const textTag = document.querySelector("#meow");
+
+
+    //reset
+    document.getElementById("reset").addEventListener("click", function() {
+    location.reload();
+    });
+
+    //控制背景颜色button js
+    const backColor = document.querySelector ("#bgrandom")
+
+    const bG = [
+        "rgb(235, 209, 209)",
+        "rgb(235, 228, 209)",
+        "rgb(215, 235, 209)",
+        "rgb(188, 243, 245)",
+        "rgb(188, 225, 245)",
+        "rgb(209, 207, 250)",
+        "rgb(247, 207, 250)",
+        "rgb(250, 207, 228)",
+    ]
+
+    backColor.addEventListener("click", function(e) {
+        e.preventDefault();
+        const index = Math.floor(Math.random() * bG.length)
+        bodyTag.style.backgroundColor = bG[index]
+    })
+
+    // 控制字体颜色button js
+    const textColor = document.querySelector ("#textcolor")
+
+    const tColor = [
+        "gray",
+        "white"
+    ]
+
+    textColor.addEventListener("click", function(e) {
+        e.preventDefault();
+        const index = Math.floor(Math.random() * tColor.length)
+        textTag.style.color = tColor[index]
+    })
+
+    //控制shadow js
+
+    const textShadow = document.querySelector("#textshadow")
+
+    const sColor = [
+        "-5px -5px black",
+        "5px -5px black",
+        "-5px 5px black",
+        "5px 5px black",
+    ]
+
+    textShadow.addEventListener("click", function(e) {
+        e.preventDefault();
+        const index = Math.floor(Math.random() * sColor.length)
+        textTag.style.textShadow = sColor[index]
+    })
+
+    //控制随机颜色meow
+
+    const mColorTag = document.querySelector("#meowBtn1")
+
+    mColorTag.addEventListener("click", function(e){
+
+        e.preventDefault();
+    
+        const meow = document.createElement("div");
+        meow.className = "meow";
+        meow.textContent = "meow";
+
+        const maxX = window.innerWidth;
+        const maxY = window.innerHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        meow.style.left = x + "px";
+        meow.style.top = y + "px";
+
+        const size = Math.random() * 100 + 40; 
+        meow.style.fontSize = size + "px";
+
+        document.getElementById("meowArea").appendChild(meow);
+        meow.style.color = `hsl(${Math.random()*360}, 70%, 50%)`;
+
+        meow.style.animation = "disappear 3s forwards";
+
+         setTimeout(function() {
+            meow.remove();
+        }, 3000);
+    })
+
+    //控制随机角度meow
+
+    const mRotateTag = document.querySelector("#meowBtn2")
+
+    mRotateTag.addEventListener("click", function(e){
+        e.preventDefault();
+
+        const meoW = document.createElement("div");
+        meoW.className = "meoW";
+        meoW.textContent = "meow";
+
+        const maxX = window.innerWidth;
+        const maxY = window.innerHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        meoW.style.left = x + "px";
+        meoW.style.top = y + "px";
+
+        const size = Math.random() * 100 + 40;
+        meoW.style.fontSize = size + "px";
+
+        document.getElementById("meowArea2").appendChild(meoW);
+
+        meoW.style.transform = `rotate(${Math.random()*360}deg)`;
+
+        meoW.style.animation = "disappear 3s forwards";
+
+         setTimeout(function() {
+            meoW.remove();
+        }, 3000);
+    })
+
+    //控制任意喵图片
+
+    const mPicture = document.querySelector("#picture")
+    const mCat = document.querySelector("#cat");
+
+    const mImage = [
+        "meow pictures/meow1.png",
+        "meow pictures/meow2.png",
+        "meow pictures/meow3.png",
+        "meow pictures/meow4.png",
+    ]
+
+    mPicture.addEventListener("click",function(e){
+        e.preventDefault();
+        const index = Math.floor(Math.random() * mImage.length)
+         mCat.src = mImage[index];
+    })
+
+    //猫说button：
+
+    let clickCount = 0;
+
+    document.getElementById("say").onclick = function(e)
+    {
+        e.preventDefault();
+        clickCount++;
+
+        if(clickCount === 1){
+        alert("Hi! I'm ZhiMa");
+    }
+    else if(clickCount === 2){
+        alert("I am two years old");
+    }
+    else if(clickCount === 3){
+        alert("come and play with me!!!");
+    }
+    else if(clickCount > 3){
+        alert("MEOOOOOOOOOOOOOOOOOOOOOOOOOOW")
+    }
+    }
+
+    //黑猫叫声button
+    
+        const meowSoundBtn = document.querySelector("#sound");
+        const meowAudio = document.querySelector("#meowAudio");
+
+        meowSoundBtn.addEventListener("click",function(e){
+            e.preventDefault();
+
+            meowAudio.currentTime = 0;
+            meowAudio.play().catch(err => console.log(err));
+
+            //const audio = new Audio("meow.mp3");
+            //audio.play().catch(err => console.log(err));
+    });
+
+    //猫像素画复制
+    
+    const pixTag = document.querySelector("#pix")
+
+    pixTag.addEventListener("click", function(e){
+
+        e.preventDefault();
+    
+        const original = document.getElementById("catpx");
+        const more = original.cloneNode(true);
+
+        more.style.display = "block";
+        more.style.position = "absolute";
+
+        more.style.left = Math.random() * window.innerWidth + "px";
+        more.style.top = Math.random() * window.innerHeight + "px";
+
+        const pSize = Math.random() * 10 + 10;
+        more.style.fontSize = pSize + "px";
+
+        document.body.appendChild(more);
+
+        more.style.animation = "disappear 3s forwards";
+
+         setTimeout(function() {
+            more.remove();
+        }, 3000);
+    })
+
+    //meow变大小slide滑动
+
+    const sizeChange = document.querySelector("#sizeslide");
+
+    sizeChange.addEventListener("input",function(){
+        meow.style.fontSize = sizeChange.value + "px";
+    })
+
+    //meow变shadow范围大小
+
+    const shadChange = document.querySelector("#shadowslide");
+
+    shadChange.addEventListener("input",function(e){
+        e.preventDefault();
+
+        const val = shadChange.value;
+        meow.style.textShadow = `${val}px ${val}px ${val/2}px black`;
+    })
+
+    //变meow opacity slide
+
+    const opacityChange = document.querySelector("#opacity");
+
+    opacityChange.addEventListener("input", function(e){
+        e.preventDefault();
+
+        meow.style.opacity = opacityChange.value;
+    })
+
+    //控制meow背景颜色rgb slide
+    function updateBG(){
+        const r = rRange.value;
+        const g = gRange.value;
+        const b = bRange.value;
+        document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+    }
+
+    rRange.addEventListener("input", updateBG);
+    gRange.addEventListener("input", updateBG);
+    bRange.addEventListener("input", updateBG);
+
+    //控制外发光js
+
+    const oLine = document.querySelector("#outLine");
+
+    oLine.addEventListener("input", function(e){
+        e.preventDefault();
+        meow.style.webkitTextStrokeWidth = `${oLine.value}px`;
+        meow.style.webkitTextStrokeColor = `rgb(250, 247, 205)`;
+    });
+
+    //字体选择check radio
+    
+    const fontChoice = document.querySelector("#fontchoice");
+
+    fontChoice.addEventListener("change", function(e){
+        if(e.target.id === "font1"){
+            meow.style.fontFamily = "Rubik Moonrocks, sans-serif";
+        }
+        else if(e.target.id === "font2"){
+            meow.style.fontFamily = "Rubik Beastly, sans-serif";
+        }
+        else if(e.target.id === "font3"){
+            meow.style.fontFamily = "Rubik Bubbles, system-ui";
+        }
+    })
+
+
+    //动画选择单选
+
+    const animationChoice = document.querySelector("#animat");
+
+    animationChoice.addEventListener("change",function(e){
+        if(e.target.value === "bounce"){
+            meow.style.animation = "bounce 1s infinite";
+        }
+        else if(e.target.value === "shake"){
+            meow.style.animation = "shake 1s infinite";
+        }
+        else if(e.target.value === "spin"){
+            meow.style.animation = "spin 1s infinite";
+        }
+        else if(e.target.value === "none"){
+            meow.style.animation = "none";
+        }
+    })
+
+    //选择复制数量
+    const copyNumber = document.querySelector("#copynum");
+    const numForm = document.querySelector("#numform");
+
+    copyNumber.addEventListener("change",function(){
+        const counting = Number(this.value);
+
+        for(let i = 0; i < counting; i++){
+            const meowClone = meow.cloneNode(true);
+
+            const offsetX = (Math.random() * 10) - 5;
+            const offsetY = (Math.random() * 10) - 5;
+            meowClone.style.position = "absolute";
+            meowClone.style.left = `calc(50% + ${offsetX}px)`;
+            meowClone.style.top = `calc(50% + ${offsetY}px)`;
+            meowClone.style.transform = 'translate(-50%,-50%)';
+
+            const grayColor = Math.floor(Math.random() * 256);
+            meowClone.style.color = `rgb(${grayColor}, ${grayColor}, ${grayColor})`;
+
+            meowArea.appendChild(meowClone);
+
+            meowClone.style.animation = "disappear 8s forwards";
+            setTimeout(function() {
+                meowClone.remove();
+            }, 3000);
+
+            //meowClone.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+            //document.body.appendChild(meowClone);
+        }
+        //numForm.submit();
+    })
+
+
+
+
+</script>
